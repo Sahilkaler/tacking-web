@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Progress Tracker</title>
+    <link rel="stylesheet" href="styles/styles.css" />
+    <link rel="icon" href="assets/favicon.ico" />
+  </head>
+  <body>
+    <header class="app-header" role="banner">
+      <h1>Progress Tracker</h1>
+      <p class="subtitle">Add items, mark them done, and track your progress.</p>
+    </header>
+
+    <main class="container" role="main">
+      <section class="controls" aria-labelledby="add-item-heading">
+        <h2 id="add-item-heading" class="sr-only">Add item</h2>
+        <form id="item-form" autocomplete="off">
+          <label for="item-input" class="sr-only">New item</label>
+          <input id="item-input" name="item" type="text" placeholder="Add a new item..." aria-label="New item" required />
+          <button type="submit" class="btn primary" aria-label="Add item">Add</button>
+        </form>
+        <div class="toolbar" role="group" aria-label="Filters and actions">
+          <div class="filters" role="radiogroup" aria-label="Filter items">
+            <input type="radio" name="filter" id="filter-all" value="all" checked />
+            <label for="filter-all">All</label>
+            <input type="radio" name="filter" id="filter-active" value="active" />
+            <label for="filter-active">Active</label>
+            <input type="radio" name="filter" id="filter-completed" value="completed" />
+            <label for="filter-completed">Completed</label>
+          </div>
+          <button id="clear-completed" class="btn" aria-label="Clear completed">Clear completed</button>
+        </div>
+      </section>
+
+      <section class="progress-section" aria-labelledby="progress-heading">
+        <h2 id="progress-heading" class="sr-only">Progress</h2>
+        <div class="progressbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Completion progress">
+          <div class="progressbar-fill" style="width: 0%"></div>
+        </div>
+        <div class="counts" aria-live="polite">
+          <span id="count-total">0</span> total • <span id="count-completed">0</span> completed • <span id="count-remaining">0</span> remaining
+        </div>
+      </section>
+
+      <section class="list-section" aria-labelledby="items-heading">
+        <h2 id="items-heading">Items</h2>
+        <ul id="item-list" class="item-list" aria-live="polite" aria-relevant="additions removals" aria-label="Tracked items"></ul>
+      </section>
+
+      <section class="activity-section" aria-labelledby="activity-heading">
+        <h2 id="activity-heading">Activity</h2>
+        <ul id="activity-log" class="activity-log" aria-live="polite" aria-relevant="additions" aria-label="Activity log"></ul>
+      </section>
+    </main>
+
+    <footer class="app-footer" role="contentinfo">
+      <small>Data is stored locally in your browser.</small>
+    </footer>
+
+    <script src="scripts/app.js" defer></script>
+  </body>
+  </html>
+
+
